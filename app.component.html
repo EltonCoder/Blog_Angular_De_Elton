@@ -1,0 +1,58 @@
+<div class="app-container">
+  <app-header></app-header>
+
+  <main>
+    <!-- Hero Section -->
+    <app-hero></app-hero>
+
+    <!-- Posts Section -->
+    <section class="posts-section" id="posts">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Últimos artigos</p>
+            <h2>Explore nossos temas</h2>
+          </div>
+          <div class="filters">
+            <label class="sr-only" for="searchInput">Pesquisar posts</label>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Pesquisar por título ou categoria"
+              [value]="searchTerm"
+              (input)="onSearchChange($event.target.value)"
+            />
+          </div>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="category-buttons" role="group" aria-label="Filtrar por categoria">
+          <button
+            *ngFor="let category of categories"
+            class="category-button"
+            [class.active]="selectedCategory === category"
+            (click)="onCategoryChange(category)"
+            type="button"
+          >
+            {{ category === 'all' ? 'Todos' : category | titlecase }}
+          </button>
+        </div>
+
+        <!-- Posts Grid -->
+        <div class="posts-grid" aria-live="polite" role="region">
+          <app-post-card
+            *ngFor="let post of filteredPosts"
+            [post]="post"
+          ></app-post-card>
+
+          <!-- Empty State -->
+          <div *ngIf="filteredPosts.length === 0" class="empty-state">
+            <p>Nenhum artigo encontrado. Tente outro termo ou categoria.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <app-footer></app-footer>
+</div>

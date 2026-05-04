@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Página de blog moderna criada com boas práticas de HTML, CSS e TypeScript." />
+    <title>Blog Pessoal</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#">Blog Pessoal</a>
+        <nav aria-label="Navegação principal">
+          <ul class="nav-list">
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#posts">Posts</a></li>
+            <li><a href="https://www.linkedin.com/in/elton-tavares-21806b71/">Contato</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="sobre">
+        <div class="container hero-content">
+          <div>
+            <p class="eyebrow">Conteúdo para web modernos</p>
+            <h1>Blog desenvolvido com boas práticas de HTML, CSS e TypeScript</h1>
+            <p>Descubra artigos sobre desenvolvimento, produtividade e recursos que tornam o código mais limpo e acessível.</p>
+          </div>
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80" alt="Pessoa trabalhando com código" />
+        </div>
+      </section>
+
+      <section class="posts-section" id="posts">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Últimos artigos</p>
+              <h2>Explore nossos temas</h2>
+            </div>
+            <div class="filters">
+              <label class="sr-only" for="searchInput">Pesquisar posts</label>
+              <input id="searchInput" type="search" placeholder="Pesquisar por título ou categoria" />
+            </div>
+          </div>
+
+          <div class="category-buttons" role="group" aria-label="Filtrar por categoria">
+            <button class="category-button active" data-category="all" type="button">Todos</button>
+            <button class="category-button" data-category="frontend" type="button">Front-end</button>
+            <button class="category-button" data-category="backend" type="button">Back-end</button>
+            <button class="category-button" data-category="design" type="button">Design</button>
+          </div>
+
+          <div id="postsGrid" class="posts-grid" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="contato">
+      <div class="container footer-inner">
+        <p>Feito com cuidado e boas práticas de front-end.</p>
+        <p>© 2026 Blog Pessoal</p>
+      </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
